@@ -1,0 +1,101 @@
+{
+  "layer": "top",
+  "modules-left": ["hyprland/workspaces", "privacy"],
+  "modules-center": ["custom/media"],
+  "modules-right": ["custom/cpugraph", "custom/ram", "custom/swap", "custom/gpu", "custom/vram", "tray", "clock"],
+  "height": 16,
+  "sway/window": {
+    "max-length": 50
+  },
+  "hyprland/workspaces": {
+      "format": " {icon}: {windows}",
+      "format-window-separator": "",
+      "workspace-taskbar": {
+          "enable": true,
+          "update-active-window": true,
+          "format": "{icon} ",
+          "icon-size": 18,
+          "on-click-window": "~/.config/waybar/scripts/focus-window.sh {address} {button}"
+      },
+    "format-icons": {
+      "special": "S"
+    },
+      "show-special": true,
+      "special-visible-only": true
+  },
+  "privacy": {
+    "icon-spacing": 2,
+    "icon-size": 18,
+    "transition-duration": 250,
+    "modules": [
+      {
+        "type": "screenshare",
+        "tooltip": true,
+        "tooltip-icon-size": 24
+      },
+      {
+        "type": "audio-in",
+        "tooltip": true,
+        "tooltip-icon-size": 24
+      }
+    ],
+    "ignore-monitor": true,
+  },
+  "custom/media": {
+    "format": "{}",
+    "return-type": "json",
+    "exec": "~/.config/waybar/scripts/media.sh",
+    "interval": 1,
+    "on-click": "playerctl play-pause"
+  },
+  "custom/cpugraph": {
+    "interval": 1,
+    "tooltip": false,
+    "exec": "~/.config/waybar/scripts/cpugraph.sh",
+    "return-type": "markup",
+  },
+  "custom/ram": {
+    "interval": 1,
+    "tooltip": false,
+    "exec": "~/.config/waybar/scripts/ram.sh",
+  },
+  "custom/swap": {
+    "interval": 1,
+    "tooltip": false,
+    "exec": "~/.config/waybar/scripts/swap.sh",
+  },
+  "custom/gpu": {
+    "interval": 1,
+    "tooltip": false,
+    "exec": "~/.config/waybar/scripts/gpu.sh",
+  },
+  "custom/vram": {
+    "interval": 1,
+    "tooltip": false,
+    "exec": "~/.config/waybar/scripts/vram.sh",
+  },
+  "tray": {
+    "icon-size": 18,
+    "spacing": 2,
+  },
+  "clock": {
+    "interval": 1,
+    "format": "{:%a w%V %d/%m-%Y %H:%M:%S}",
+    "tooltip": true,
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "year",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "iso8601": true,
+      "format": {
+        "months":     "<span color='#ebdbb2'><b>{}</b></span>",
+        "days":       "<span color='#ebdbb2'><b>{}</b></span>",
+        "weeks":      "<span color='#689d6a'><b>W{:%V}</b></span>",
+        "weekdays":   "<span color='#d65d0e'><b>{}</b></span>",
+        "today":      "<span color='#458588'><b><u>{}</u></b></span>"
+        }
+    },
+  },
+}

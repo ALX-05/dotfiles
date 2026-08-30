@@ -1,0 +1,55 @@
+/* Gruvbox Dark Hard */
+@define-color bg        #1d2021;
+@define-color bg1       #282828;
+@define-color bg2       #3c3836;
+
+@define-color fg        #ebdbb2;
+
+@define-color red       #cc241d;
+@define-color green     #b8bb26;
+@define-color yellow    #fabd2f;
+@define-color blue      #458588;
+@define-color purple    #b16286;
+@define-color aqua      #689d6a;
+@define-color gray      #a89984;
+
+* {
+  font-family: "RecMonoLinearNerdFontMono";
+  font-size: 12px;
+  color: @fg;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+window#waybar {
+  background-color: @bg;
+}
+
+#custom-media,
+#custom-cpugraph,
+#custom-ram,
+#custom-swap,
+#custom-gpu,
+#custom-vram,
+#tray {
+  padding-left: 3px;
+  padding-right: 3px;
+}
+
+#clock {
+  padding-right: 3px;
+  padding-left: 3px;
+}
+
+#privacy {
+  padding-left: 6px;
+}
+
+#workspaces button.active {
+  background: @blue;
+}
+
+#workspaces button {
+  background: @bg2;
+}
